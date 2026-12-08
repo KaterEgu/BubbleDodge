@@ -1,5 +1,7 @@
-
-
+// THis is bubble dodge, your goal is to avoid the flying obstacles and reeach
+// a certain score without dying. 
+// use ur mouse to control the bubble
+// survive a minute
 final int PLAYING = 0;
 final int WIN = 1;
 final int LOSE = 2;
@@ -30,8 +32,14 @@ void draw(){
     obstacles.get(i).display();
   }
   bubble.display();
+  drawScoreMeter();
+  
+  if (gameState == LOSE){
+    drawLoseScreen();
+  } else if (gameState == WIN){
+    drawWinScreen();
 }
-
+}
 void updateGame(){
   bubble.update();
   
@@ -47,12 +55,59 @@ void updateGame(){
     o.update(bubble.pos);
     if (o.isDead()){
       obstacles.remove(i);
-    }
+    } else if (bubble.pos.dist(o.pos)<bubble.r + o.r){
+      gameState = LOSE; // pop bubble
+  }
   }
   // 5 points per second until 300 total score. 
   if (score < 300){
     score += 5.0 / 60.0;
+    if (score >= 300){
+      gameState = WIN;
+    }
   }
+}
+
+
+void drawScoreMeter(){
+  noFill();
+  stroke(255);
+  strokeWeight(1);
+  rect(10,10,120,14);
+  noStroke();
+  fill(255,210,60);
+  rect(10,10,map(score,0,300,0,120),14);
+  fill(255);
+  text(int(score),140, 23);
+}
+
+void drawLoseScreen(){ // win and lose screens
+  noStroke();
+  fill(200,40,40,150);
+  rect(0,0,width,height);
+  stroke(255);
+  strokeWeight(12);
+  line(150,110,250,210);
+  line(250,110,150,210);
+  drawPlayIcon();
+}
+
+void drawWinScreen(){
+  noStroke();
+  fill(40,170,90,150);
+  rect(0,0,width,height);
+  stroke(255);
+  strokeWeight(12);
+  line(150,160,185,195);
+  line(185,195,255,115);
+  drawPlayIcon();
+}
+
+void drawPlayIcon(){
+  noStroke();
+  fill(255);
+  triangle(180,255,180,305,225,280);
+  strokeWeight(1);
 }
 
 void resetGame(){ // game reset
@@ -61,4 +116,10 @@ void resetGame(){ // game reset
   score = 0;
   spawnTimer = 0;
   gameState = PLAYING;
+}
+
+void mousePressed(){ // click to continue if u die
+  if (gameState !=PLAYING) {
+    resetGame();
+  }
 }
