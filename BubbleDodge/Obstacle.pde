@@ -42,7 +42,7 @@ class Obstacle {
         vel.x=2.5;
       } else { 
         pos.x=width +20;
-        vel.x = 2.5;
+        vel.x = -2.5;
       }
     } else if (type == 3){ // bouncy ball
       r =15;
