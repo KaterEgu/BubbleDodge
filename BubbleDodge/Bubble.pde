@@ -2,7 +2,7 @@ class Bubble {
   PVector pos; // bubles location
   PVector vel; // how fast move
   PVector acc; // movement to the mouse
-  float r = 15;
+  float r = 15; // bubbles radius 
   
   Bubble(float x, float y){
     pos = new PVector(x,y);
@@ -23,7 +23,7 @@ class Bubble {
     pos.y = constrain(pos.y,r, height - r);
   }
   
-  void display(){
+  void display(){ // js the look for the bubble
     stroke(255);
     strokeWeight(2);
     fill(150,215,255);

@@ -2,6 +2,10 @@
 // a certain score without dying. 
 // use ur mouse to control the bubble
 // survive a minute
+// I should mention that this game is hard Prof, while I don't doubt ur skills I was only
+// able to beat it twice. If u want to make it easier just ctrl f and search "CHANGE ME", i've marked
+//where to change to make it easier.
+// By easier I also mean just shortening the win condition from 1 minute to 30 seconds survived. 
 final int PLAYING = 0;
 final int WIN = 1;
 final int LOSE = 2;
@@ -43,7 +47,9 @@ void draw(){
 void updateGame(){
   bubble.update();
   
-  float spawnDelay = map(score,0,300,60,20); // obstacle spawn delay going down as the score goes up
+ 
+ float spawnDelay = map(score,0,300,60,20); // obstacle spawn delay going down as the score goes up
+ 
   spawnTimer++;
   if (spawnTimer >= spawnDelay ){
     obstacles.add(new Obstacle(int(random(5))));
@@ -60,9 +66,9 @@ void updateGame(){
   }
   }
   // 5 points per second until 300 total score. 
-  if (score < 300){
+  if (score < 300){ // CHANGE ME   just change 300 to 150
     score += 5.0 / 60.0;
-    if (score >= 300){
+    if (score >= 300){ // CHANGE ME   also change this to 150
       gameState = WIN;
     }
   }
@@ -76,7 +82,7 @@ void drawScoreMeter(){
   rect(10,10,120,14);
   noStroke();
   fill(255,210,60);
-  rect(10,10,map(score,0,300,0,120),14);
+  rect(10,10,map(score,0,300,0,120),14); // CHANGE ME   also just change the 300 to 150, this is just so the score meter amatches up
   fill(255);
   text(int(score),140, 23);
 }

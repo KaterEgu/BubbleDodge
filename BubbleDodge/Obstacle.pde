@@ -1,5 +1,5 @@
 // 0-4 are the different types of obstacles, there are 5 in total. 0 is the ndeele, 1 is the spike ball,
-// 2 is the fly, 3 is the bouncing ball, 4 is the seeker
+// 2 is the fly, 3 is the bouncing ball, 4 is the seeker aka as anything but 0123
 
 class Obstacle {
   int type; // for what obstacle of the 5 it is
@@ -56,7 +56,7 @@ class Obstacle {
     }
   }
   
-  PVector edgePoint(float margin){ // gives a point outside the canvas, top, bottom, left, right
+  PVector edgePoint(float margin){ // gives a point outside the canvas, top, bottom, left, right for spawning
     int side = int(random(4));
     if (side == 0){
       return new PVector(random(width),-margin);
@@ -117,7 +117,7 @@ class Obstacle {
   }
   
   void display(){ // the looks for the obstacles
-    if (type == 0){
+    if (type == 0){ // needle
       noStroke();
       fill(220,220,230);
       if (vel.x<0){
@@ -125,7 +125,7 @@ class Obstacle {
       } else{
         triangle(pos.x+16, pos.y,pos.x-16,pos.y-4,pos.x -16, pos.y+4);
       }
-    } else if (type == 1){
+    } else if (type == 1){ // spikey ball
       stroke(210,60,60);
       strokeWeight(3);
       line(pos.x,pos.y -17, pos.x,pos.y+17);
@@ -133,18 +133,18 @@ class Obstacle {
       noStroke();
       fill(210,60,60);
       ellipse(pos.x,pos.y,26,26);
-    } else if (type == 2){
+    } else if (type == 2){ // fly
       noStroke();
       fill(255,255,255,170);
       ellipse(pos.x-4, pos.y-7,10,7);
       ellipse(pos.x+4,pos.y - 7, 10,7);
       fill(255,235,120);
       ellipse(pos.x,pos.y, 12,12);
-    } else if (type == 3){
+    } else if (type == 3){ // bouncy ball
       noStroke();
       fill(255,150,40);
       ellipse(pos.x,pos.y,30,30);
-    } else {
+    } else { //  seeker
       noStroke();
       fill(170,80,200);
       ellipse(pos.x,pos.y, 22,22);
